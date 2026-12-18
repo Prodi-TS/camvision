@@ -2,23 +2,17 @@
 // supaya isi pertanyaan di portofolio selalu sama dengan yang dijawab siswa.
 // Refleksi materi Camera ada di pages/p13/p13Data.js.
 
-export const P14_REFLECTION = [
-  { id: 'r1', text: 'Mengapa citra dari kamera perlu diolah dulu sebelum robot memakainya?' },
-  { id: 'r2', text: 'Apa yang kamu amati pada hasil filter warna ketika cahaya ruangan berubah?' },
-  { id: 'r3', text: 'Filter mana yang paling cocok untuk mendeteksi kubus berwarna, dan mengapa?' },
+// Vision Pipeline (P14, P15, P16) punya satu refleksi di akhir video.
+// Jawabannya disimpan sama di ketiga materi supaya progres tiap materi tetap tercatat.
+export const VISION_PIPELINE_REFLECTION = [
+  {
+    id: 'vp',
+    text: 'Ceritakan dengan kata-katamu: bagaimana robot berangkat dari gambar kamera sampai memutuskan arah geraknya?',
+  },
 ]
-
-export const P15_REFLECTION = [
-  { id: 'r1', text: 'Fitur apa yang paling membantu model membedakan kubus target dari objek lain, dan bagaimana kamu mengetahuinya?' },
-  { id: 'r2', text: 'Kapan modelmu salah, dan apa yang akan kamu tambahkan pada contoh latihnya?' },
-  { id: 'r3', text: 'Mengapa robot perlu mengetahui posisi objek, bukan hanya mengenali objeknya?' },
-]
-
-export const P16_REFLECTION = [
-  { id: 'r1', text: 'Saat kamu menggeser kubus, kapan robot paling sering berganti keadaan, dan apa penyebabnya?' },
-  { id: 'r2', text: 'Apa yang terjadi bila zona tengah dibuat sangat sempit atau sangat lebar? Mana yang lebih cocok untuk robot sungguhan?' },
-  { id: 'r3', text: 'Mengapa ukuran kotak hanya bisa dipakai sebagai perkiraan jarak, dan kapan perkiraan itu bisa keliru?' },
-]
+export const P14_REFLECTION = VISION_PIPELINE_REFLECTION
+export const P15_REFLECTION = VISION_PIPELINE_REFLECTION
+export const P16_REFLECTION = VISION_PIPELINE_REFLECTION
 
 export const P17_REFLECTION = [
   { id: 'r1', text: 'Dari tujuh uji, kondisi mana yang paling lemah, dan apa dugaanmu tentang penyebabnya?' },

@@ -33,7 +33,6 @@ const QUIZ = [
   { id: 'q2', prompt: 'Kotak target di kamera tampak makin besar. Hal ini biasanya berarti target…', options: ['Makin dekat', 'Makin jauh', 'Berubah warna', 'Berhenti bergerak'], answer: 'Makin dekat', ok: 'Benar. Ukuran di gambar bisa dipakai sebagai perkiraan jarak.' },
   { id: 'q3', prompt: 'Fungsi "zona tengah" pada aturan keputusan adalah…', options: ['Mencegah robot bergoyang karena belok terus-menerus', 'Menambah kecepatan robot', 'Mengubah warna target', 'Menaikkan resolusi kamera'], answer: 'Mencegah robot bergoyang karena belok terus-menerus', ok: 'Benar. Selama target cukup di tengah, robot tidak perlu belok.' },
   { id: 'q4', prompt: 'Target tidak terlihat sama sekali. Keadaan robot yang sesuai adalah…', options: ['SEARCH', 'MOVE FORWARD', 'STOP', 'TURN LEFT'], answer: 'SEARCH', ok: 'Benar. Robot berputar pelan untuk menemukan target.' },
-  { id: 'q5', prompt: 'Pesan ROS yang membawa perintah kecepatan linear dan sudut ke roda adalah…', options: ['geometry_msgs/Twist', 'sensor_msgs/Image', 'vision_msgs/Detection2DArray', 'nav_msgs/Path'], answer: 'geometry_msgs/Twist', ok: 'Benar. Twist berisi linear.x dan angular.z, dikirim ke topik /cmd_vel.' },
 ]
 const QUIZ_WRONG = 'Belum tepat. Baca lagi materi, lalu coba pilihan lain.'
 

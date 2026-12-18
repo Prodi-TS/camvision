@@ -13,9 +13,7 @@ import { readProfile, profileFilled } from './useProfile.js'
 import { readIncludePhotos } from './photoStore.js'
 import { listOrderedPhotos } from './photoSlots.js'
 import {
-  P14_REFLECTION,
-  P15_REFLECTION,
-  P16_REFLECTION,
+  VISION_PIPELINE_REFLECTION,
   P17_REFLECTION,
   P18_REFLECTION,
   P19_REFLECTION,
@@ -445,9 +443,8 @@ function buildOptimization(username, todo, sum) {
 
 // ---------- 8. Refleksi ----------
 const MODULE_REFLECTIONS = [
-  { id: 'p14', questions: P14_REFLECTION },
-  { id: 'p15', questions: P15_REFLECTION },
-  { id: 'p16', questions: P16_REFLECTION },
+  // Satu refleksi untuk P14-P16, disimpan di state p14.
+  { id: 'p14', questions: VISION_PIPELINE_REFLECTION, title: 'Vision Pipeline', to: '/pembelajaran/vision-pipeline' },
   { id: 'p17', questions: P17_REFLECTION },
   { id: 'p18', questions: P18_REFLECTION },
   { id: 'p19', questions: P19_REFLECTION },
@@ -467,7 +464,12 @@ function buildReflections(username, todo, lab) {
     const st = moduleState(username, m.id)
     const answers = obj(st.reflection)
     const items = m.questions.map((q) => ({ question: q.text, answer: str(answers[q.id]).trim() }))
-    return { title: `Materi ${moduleTitle(m.id)}`, items, saved: !!st.reflectionSaved, to: `/pembelajaran/${m.id}` }
+    return {
+      title: `Materi ${m.title || moduleTitle(m.id)}`,
+      items,
+      saved: !!st.reflectionSaved,
+      to: m.to || `/pembelajaran/${m.id}`,
+    }
   })]
   // Refleksi bengkel pada Virtual Lab (satu pertanyaan tiap bengkel).
   const cam = lab.labs[0].stages[0].workshop

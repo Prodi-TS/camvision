@@ -17,7 +17,7 @@ import '../p13/p13.css'
 //   1:19.8 -> Pilih Filter yang Tepat (Image Processing)
 //   2:18.2 -> Cek Pemahaman Deteksi Objek (Object Detection)
 //   2:51.9 -> Cek Pemahaman Misi AMR (AMR Vision Mission)
-//   akhir  -> Refleksi ketiga materi
+//   akhir  -> satu Refleksi
 // Detik `at` diambil dari jeda suara pada video final (3:07). Sesuaikan bila videonya diganti.
 const MODULES = [P14_MODULE, P15_MODULE, P16_MODULE]
 const POPUPS = [
@@ -89,15 +89,18 @@ function QuizBody({ mod, store }) {
   )
 }
 
-function ReflectionBody({ mod, store }) {
-  const { state, update } = store
+// Satu refleksi di akhir video. Jawaban disimpan ke ketiga materi (p14, p15, p16).
+function ReflectionBody({ mod, store, stores }) {
+  const { state } = store
+  const update = (patch) => stores.forEach((s) => s.update(patch))
   const allFilled = mod.REFLECTION.every((q) => (state.reflection[q.id] || '').trim().length > 0)
   return (
     <div className="reflection">
       {mod.REFLECTION.map((q, i) => (
         <div key={q.id} className="reflection__item">
           <label htmlFor={`vp-${mod.id}-${q.id}`}>
-            {i + 1}. {q.text}
+            {mod.REFLECTION.length > 1 ? `${i + 1}. ` : ''}
+            {q.text}
           </label>
           <textarea
             id={`vp-${mod.id}-${q.id}`}
@@ -114,7 +117,7 @@ function ReflectionBody({ mod, store }) {
         <Button onClick={() => update({ reflectionSaved: true })} disabled={!allFilled}>
           Simpan Refleksi
         </Button>
-        {!allFilled && <span className="hint">Isi ketiga pertanyaan untuk menyimpan.</span>}
+        {!allFilled && <span className="hint">Isi jawabanmu untuk menyimpan.</span>}
         {allFilled && state.reflectionSaved && <span className="hint hint--ok">Refleksi tersimpan di browser ini.</span>}
       </div>
       <p className="hint">Jawabanmu hanya tersimpan di browser ini. Belum dikirim ke guru.</p>
@@ -168,7 +171,6 @@ export default function VisionPipelineLearning() {
   ]
   const videoRef = useRef(null)
   const [open, setOpen] = useState(null)
-  const [step, setStep] = useState(0)
   const load = useVideoBlob(videoFile)
   const shown = useRef(new Set())
 
@@ -222,7 +224,6 @@ export default function VisionPipelineLearning() {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
     // Bagian video untuk materi ini sudah ditonton.
     if (p.kind === 'quiz' && !stores[p.mod].state.materiDone) stores[p.mod].update({ materiDone: true })
-    setStep(0)
     setOpen(p.id)
   }
 
@@ -265,10 +266,9 @@ export default function VisionPipelineLearning() {
     canGo = perMod[popup.mod].quizDone
     body = <QuizBody mod={m} store={stores[popup.mod]} />
   } else if (popup) {
-    const i = Math.min(step, MODULES.length - 1)
-    title = `Refleksi: ${MODULES[i].stage}`
-    canGo = perMod[i].reflDone
-    body = <ReflectionBody key={i} mod={MODULES[i]} store={stores[i]} />
+    title = 'Refleksi'
+    canGo = perMod.every((p) => p.reflDone)
+    body = <ReflectionBody mod={MODULES[0]} store={stores[0]} stores={stores} />
   }
 
   return (
@@ -338,9 +338,7 @@ export default function VisionPipelineLearning() {
           <div className="p13-modal__box card stage">
             <div className="stage__head">
               <span className="stage__no">
-                {popup.kind === 'quiz'
-                  ? `Tahap ${popup.mod + 1} · ${MODULES[popup.mod].stage}`
-                  : `Langkah ${step + 1} dari ${MODULES.length}`}
+                {popup.kind === 'quiz' ? `Tahap ${popup.mod + 1} · ${MODULES[popup.mod].stage}` : 'Akhir video'}
               </span>
               <h2>{title}</h2>
             </div>
@@ -351,10 +349,6 @@ export default function VisionPipelineLearning() {
               {popup.kind === 'quiz' ? (
                 <Button onClick={resume} disabled={!canGo} title={canGo ? undefined : 'Jawab semua soal dengan benar dulu'}>
                   Lanjut menonton ▶
-                </Button>
-              ) : step < MODULES.length - 1 ? (
-                <Button onClick={() => setStep(step + 1)} disabled={!canGo} title={canGo ? undefined : 'Simpan refleksi dulu'}>
-                  Lanjut: Refleksi {MODULES[step + 1].stage}
                 </Button>
               ) : canGo ? (
                 <>
