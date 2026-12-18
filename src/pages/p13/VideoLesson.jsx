@@ -5,8 +5,11 @@ import CameraVsLidar from './CameraVsLidar.jsx'
 import CharacteristicQuiz from './CharacteristicQuiz.jsx'
 import DatasheetChallenge from './DatasheetChallenge.jsx'
 import { VIDEO, youtubeId, checkpointDone } from './p13Data.js'
+import videoFile from '../../assets/video/kamera-amr-p13.mp4'
+import videoPoster from '../../assets/video/kamera-amr-p13-poster.jpg'
 
-// Video pembelajaran interaktif: video YouTube berhenti di titik tertentu,
+// Video pembelajaran interaktif: video berhenti di titik tertentu,
+// Sumber video: file MP4 di src/assets/video (bawaan). Bila VIDEO.url diisi tautan YouTube, YouTube yang dipakai.
 // kuis muncul di bawahnya, lalu siswa melanjutkan menonton setelah kuis selesai.
 
 let ytPromise = null
@@ -49,6 +52,23 @@ export default function VideoLesson({ state, update }) {
   const [active, setActive] = useState(null) // kuis yang sedang dibuka
   const [paused, setPaused] = useState(null) // kuis yang menghentikan video
   const [failed, setFailed] = useState(false)
+  const fileRef = useRef(null)
+
+  // Dipanggil terus selama video berjalan (YouTube maupun file MP4).
+  const checkTime = (t, d, pause) => {
+    if (d && t >= d - 1.5) update({ videoDone: true })
+    for (const cp of VIDEO.checkpoints) {
+      if (t >= cp.at && !passed.current.has(cp.id) && !checkpointDone(cp.id, stateRef.current)) {
+        pause()
+        setPaused(cp.id)
+        setActive(cp.id)
+        setTimeout(() => panel.current && panel.current.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
+        break
+      }
+    }
+  }
+  const checkRef = useRef(checkTime)
+  checkRef.current = checkTime
 
   useEffect(() => {
     if (!vid) return undefined
@@ -70,18 +90,7 @@ export default function VideoLesson({ state, update }) {
           const p = player.current
           if (!p || typeof p.getCurrentTime !== 'function' || typeof p.getPlayerState !== 'function') return
           if (p.getPlayerState() !== YT.PlayerState.PLAYING) return
-          const t = p.getCurrentTime()
-          const d = p.getDuration ? p.getDuration() : 0
-          if (d && t >= d - 1.5) update({ videoDone: true })
-          for (const cp of VIDEO.checkpoints) {
-            if (t >= cp.at && !passed.current.has(cp.id) && !checkpointDone(cp.id, stateRef.current)) {
-              p.pauseVideo()
-              setPaused(cp.id)
-              setActive(cp.id)
-              setTimeout(() => panel.current && panel.current.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
-              break
-            }
-          }
+          checkRef.current(p.getCurrentTime(), p.getDuration ? p.getDuration() : 0, () => p.pauseVideo())
         }, 300)
       })
       .catch(() => alive && setFailed(true))
@@ -98,7 +107,8 @@ export default function VideoLesson({ state, update }) {
     setPaused(null)
     setActive(null)
     try {
-      player.current && player.current.playVideo()
+      if (player.current) player.current.playVideo()
+      if (fileRef.current) fileRef.current.play()
       document.querySelector('.video-lesson__frame')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     } catch { /* abaikan */ }
   }
@@ -109,23 +119,32 @@ export default function VideoLesson({ state, update }) {
   return (
     <div className="video-lesson">
       <div className="video-lesson__frame">
-        {vid && !failed ? (
+        {!vid ? (
+          <video
+            ref={fileRef}
+            src={videoFile}
+            poster={videoPoster}
+            controls
+            playsInline
+            preload="metadata"
+            onTimeUpdate={(e) => checkRef.current(e.currentTarget.currentTime, e.currentTarget.duration, () => e.currentTarget.pause())}
+            onEnded={() => update({ videoDone: true })}
+          >
+            Browser ini tidak dapat memutar video.
+          </video>
+        ) : !failed ? (
           <div ref={holder} />
         ) : (
           <div className="video-lesson__empty">
-            {failed ? (
-              <p>Video tidak dapat dimuat. Periksa koneksi internet, lalu muat ulang halaman. Kuis di bawah tetap bisa dikerjakan.</p>
-            ) : (
-              <p>Video belum dipasang. Kuis di bawah tetap bisa dikerjakan.</p>
-            )}
+            <p>Video tidak dapat dimuat. Periksa koneksi internet, lalu muat ulang halaman. Kuis di bawah tetap bisa dikerjakan.</p>
           </div>
         )}
       </div>
 
-      {vid && !failed && !state.videoDone && (
+      {!failed && !state.videoDone && (
         <p className="hint">Video akan berhenti sendiri di {VIDEO.checkpoints.length} titik untuk kuis singkat. Tonton sampai selesai.</p>
       )}
-      {(!vid || failed) && !state.videoDone && (
+      {vid && failed && !state.videoDone && (
         <div className="p13-section__action">
           <Button variant="secondary" onClick={() => update({ videoDone: true })}>Saya sudah menonton video</Button>
         </div>

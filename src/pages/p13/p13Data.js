@@ -140,7 +140,8 @@ export const REFLECTION_QUESTIONS = [
 ]
 
 // ---------- Video pembelajaran (interaktif) ----------
-// Tempel tautan YouTube di `url` (bentuk apa pun: watch?v=, youtu.be/, shorts/, embed/).
+// Bawaan: video diputar dari file src/assets/video/kamera-amr-p13.mp4 (ikut terunggah ke GitHub).
+// Bila ingin memakai YouTube, tempel tautannya di `url` (watch?v=, youtu.be/, shorts/, embed/).
 // `checkpoints`: detik di video tempat video berhenti dan kuis muncul. Sesuaikan bila videonya diedit.
 export const VIDEO = {
   url: '',
