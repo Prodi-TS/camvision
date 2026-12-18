@@ -94,6 +94,9 @@ export default function P13Camera() {
   const popupDone = (p) => p.steps.every((s) => isDone(s.id))
   const doneRef = useRef(popupDone)
   doneRef.current = popupDone
+  // Pop-up yang sudah ditutup pada pemutaran ini. Pop-up selalu muncul sekali tiap kali video
+  // ditonton, juga bila tahapnya sudah pernah dikerjakan (jawaban lama tampil, bisa langsung lanjut).
+  const shown = useRef(new Set())
 
   const checklist = [
     { label: 'Video pembelajaran', done: !!p13.state.videoDone },
@@ -119,6 +122,7 @@ export default function P13Camera() {
   }, [open])
 
   function show(id) {
+    shown.current.add(id)
     if (videoRef.current) videoRef.current.pause()
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
     setStep(0)
@@ -129,7 +133,10 @@ export default function P13Camera() {
     if (open) return
     const t = e.currentTarget.currentTime
     for (const p of POPUPS) {
-      if (p.at != null && t >= p.at && !doneRef.current(p)) {
+      // Belum dikerjakan: selalu berhenti, juga bila video digeser melewatinya.
+      // Sudah dikerjakan: berhenti sekali saat ditonton biasa (tidak saat digeser jauh).
+      const due = t >= p.at && (!doneRef.current(p) || t < p.at + 3)
+      if (p.at != null && due && !shown.current.has(p.id)) {
         e.currentTarget.currentTime = p.at
         show(p.id)
         return
@@ -139,8 +146,7 @@ export default function P13Camera() {
 
   function onEnded() {
     p13.update({ videoDone: true })
-    const r = POPUPS.find((p) => p.id === 'reflection')
-    if (!doneRef.current(r)) show('reflection')
+    show('reflection')
   }
 
   const popup = POPUPS.find((p) => p.id === open)
