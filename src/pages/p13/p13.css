@@ -618,3 +618,13 @@
 @keyframes p13-pop { from { transform: translateY(16px) scale(0.98); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .p13-modal__box { animation: none; } }
 .lab1.p13 .video-lesson { margin-top: 20px; }
+
+/* ---------- Pemuatan video ---------- */
+.p13 .video-load {
+  position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; padding: 24px; text-align: center;
+  background: rgba(8, 15, 28, 0.88); color: #fff;
+}
+.p13 .video-load__title { margin: 0; font-size: 22px; font-weight: 700; }
+.p13 .video-load__track { width: min(420px, 70vw); height: 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+.p13 .video-load__bar { height: 100%; background: #22c3de; border-radius: 999px; transition: width 0.2s; }
+.p13 .video-load__hint { margin: 0; font-size: 14px; opacity: 0.85; }

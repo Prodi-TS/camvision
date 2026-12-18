@@ -53,6 +53,41 @@ export default function P13Camera() {
   const videoRef = useRef(null)
   const [open, setOpen] = useState(null) // id pop-up yang terbuka
   const [step, setStep] = useState(0)
+  const [load, setLoad] = useState({ pct: 0, ready: false, src: null })
+
+  // Unduh video sampai 100% dulu supaya tidak patah-patah saat diputar.
+  useEffect(() => {
+    let alive = true
+    let url = null
+    const ctrl = new AbortController()
+    ;(async () => {
+      try {
+        const res = await fetch(videoFile, { signal: ctrl.signal })
+        if (!res.ok || !res.body) throw new Error('gagal')
+        const total = Number(res.headers.get('content-length')) || 0
+        const reader = res.body.getReader()
+        const parts = []
+        let got = 0
+        for (;;) {
+          const { done, value } = await reader.read()
+          if (done) break
+          parts.push(value)
+          got += value.length
+          if (alive && total) setLoad((l) => ({ ...l, pct: Math.min(99, Math.floor((got / total) * 100)) }))
+        }
+        url = URL.createObjectURL(new Blob(parts, { type: 'video/mp4' }))
+        if (alive) setLoad({ pct: 100, ready: true, src: url })
+      } catch {
+        // Bila pengunduhan gagal, putar langsung dari server.
+        if (alive) setLoad({ pct: 100, ready: true, src: videoFile })
+      }
+    })()
+    return () => {
+      alive = false
+      ctrl.abort()
+      if (url) URL.revokeObjectURL(url)
+    }
+  }, [])
 
   const acts = getActivities(state)
   const isDone = (id) => !!(acts.find((a) => a.id === id) || {}).done
@@ -141,9 +176,9 @@ export default function P13Camera() {
         <div className="video-lesson__frame">
           <video
             ref={videoRef}
-            src={videoFile}
+            src={load.src || undefined}
             poster={videoPoster}
-            controls
+            controls={load.ready}
             playsInline
             preload="metadata"
             onTimeUpdate={onTime}
@@ -151,7 +186,15 @@ export default function P13Camera() {
           >
             Browser ini tidak dapat memutar video.
           </video>
+          {!load.ready && (
+            <div className="video-load" role="status" aria-live="polite">
+              <p className="video-load__title">Memuat video… {load.pct}%</p>
+              <div className="video-load__track"><div className="video-load__bar" style={{ width: `${load.pct}%` }} /></div>
+              <p className="video-load__hint">Tunggu sampai 100% supaya video tidak patah-patah saat diputar.</p>
+            </div>
+          )}
         </div>
+        {load.ready && <p className="hint hint--ok">Video sudah termuat 100%. Tekan ▶ untuk mulai.</p>}
         <p className="hint">
           {percent === 100
             ? 'Semua tahap sudah selesai.'
