@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import Card from '../../../components/Card.jsx'
 import Button from '../../../components/Button.jsx'
 import ProgressBar from '../../../components/ProgressBar.jsx'
@@ -52,7 +53,7 @@ function Completion({ state }) {
 }
 
 // Komponen ini sekarang ditanam di halaman P13 Camera (bukan halaman Virtual Lab).
-export default function CameraExplorerLab() {
+export default function CameraExplorerLab({ onProgress }) {
   const { user } = useAuth()
   const { state, update } = useLabState(user.username)
 
@@ -64,6 +65,11 @@ export default function CameraExplorerLab() {
   const maxIndex = firstOpen === -1 ? total - 1 : firstOpen
   const current = Math.min(state.stage, maxIndex)
   const allDone = doneCount === total
+
+  // Beri tahu halaman induk (P13) bila progres lab berubah.
+  useEffect(() => {
+    if (onProgress) onProgress({ percent, done: allDone })
+  }, [onProgress, percent, allDone])
   const status =
     doneCount === 0 ? 'Belum dimulai' : allDone ? 'Selesai' : 'Sedang dipelajari'
 

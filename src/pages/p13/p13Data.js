@@ -1,7 +1,6 @@
 // Konten P13 — Camera. Sumber: kegiatan dan tujuan pembelajaran P13 pada Modul Ajar AMR.
 // Angka pada Datasheet Challenge dan Camera Explorer adalah DATA SIMULASI. Aktivitas Webcam-mu memakai kamera siswa yang sebenarnya.
 
-import { ownCamDone } from './ownCamOps.js'
 
 export const TP_CODE = '3.1.1'
 
@@ -140,26 +139,52 @@ export const REFLECTION_QUESTIONS = [
   { id: 'r5', text: 'Apakah webcam yang kamu pakai cocok untuk misi AMR? Jelaskan alasanmu berdasarkan datasheet dan hasil pengukurannya.' },
 ]
 
-// ---------- Progress ----------
-export function getActivities(state) {
-  const datasheetDone = DATASHEET_ITEMS.every(
-    (item) => state.datasheet[item.id] === item.answer
-  )
-  const lidarDone = SCENARIOS.every((s) => Boolean(state.lidar[s.id]))
-  const reflectionDone =
-    state.reflectionSaved &&
-    REFLECTION_QUESTIONS.every((q) => (state.reflection[q.id] || '').trim().length > 0)
+// ---------- Video pembelajaran (interaktif) ----------
+// Tempel tautan YouTube di `url` (bentuk apa pun: watch?v=, youtu.be/, shorts/, embed/).
+// `checkpoints`: detik di video tempat video berhenti dan kuis muncul. Sesuaikan bila videonya diedit.
+export const VIDEO = {
+  url: '',
+  title: 'Kamera pada AMR',
+  checkpoints: [
+    { id: 'lidar', at: 34.3, title: 'Kamera atau LiDAR?', hint: 'Pilih sensor yang menghasilkan informasi sesuai kebutuhan robot.' },
+    { id: 'char', at: 75.5, title: 'Karakteristik Kamera', hint: 'Cocokkan arti dengan istilahnya.' },
+    { id: 'datasheet', at: 104.5, title: 'Datasheet Challenge', hint: 'Cocokkan nilai pada datasheet dengan istilahnya.' },
+  ],
+}
 
+export function youtubeId(url) {
+  const s = String(url || '').trim()
+  if (/^[\w-]{11}$/.test(s)) return s
+  const m = s.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/)
+  return m ? m[1] : ''
+}
+
+// ---------- Kuis karakteristik kamera ----------
+export const CHAR_TERMS = ['Resolusi', 'FPS', 'FOV', 'Interface']
+export const CHAR_QUIZ = [
+  { id: 'c1', prompt: 'Ukuran gambar dalam piksel, lebar × tinggi.', answer: 'Resolusi', why: 'Resolusi ditentukan oleh image sensor: makin banyak piksel, makin detail gambarnya.' },
+  { id: 'c2', prompt: 'Jumlah gambar (frame) yang dihasilkan setiap detik.', answer: 'FPS', why: 'FPS ditentukan oleh image sensor dan elektroniknya, dan dibatasi juga oleh jalur USB.' },
+  { id: 'c3', prompt: 'Seberapa luas sudut pandang kamera, dalam derajat.', answer: 'FOV', why: 'FOV terutama ditentukan oleh lensa (bersama ukuran sensor).' },
+  { id: 'c4', prompt: 'Cara kamera terhubung ke komputer, misalnya lewat USB.', answer: 'Interface', why: 'Interface adalah kabel dan colokan yang membawa data gambar ke komputer.' },
+]
+
+// ---------- Progress ----------
+// Susunan baru P13: video interaktif (dengan 3 kuis) + Camera Explorer (Mission 01).
+// `explorerDone` dibaca dari lab Camera Explorer.
+export function getActivities(state, explorerDone = false) {
+  const datasheetDone = DATASHEET_ITEMS.every((item) => (state.datasheet || {})[item.id] === item.answer)
+  const lidarDone = SCENARIOS.every((s) => Boolean((state.lidar || {})[s.id]))
+  const charDone = CHAR_QUIZ.every((q) => (state.charQuiz || {})[q.id] === q.answer)
   return [
-    { id: 'materi', label: 'Materi', done: state.materiDone },
-    {
-      id: 'explorer',
-      label: 'Camera Explorer',
-      done: CAMERA_PARTS.every((p) => state.explorerSeen.includes(p.id)),
-    },
-    { id: 'datasheet', label: 'Datasheet Challenge', done: datasheetDone },
-    { id: 'lidar', label: 'Camera vs LiDAR', done: lidarDone },
-    { id: 'owncam', label: 'Webcam-mu', done: ownCamDone(state.ownCam) },
-    { id: 'refleksi', label: 'Refleksi', done: reflectionDone },
+    { id: 'video', label: 'Video pembelajaran', done: !!state.videoDone },
+    { id: 'lidar', label: 'Kuis: Kamera atau LiDAR?', done: lidarDone },
+    { id: 'char', label: 'Kuis: Karakteristik Kamera', done: charDone },
+    { id: 'datasheet', label: 'Kuis: Datasheet Challenge', done: datasheetDone },
+    { id: 'explorer', label: 'Camera Explorer (Mission 01)', done: !!explorerDone },
   ]
+}
+
+export function checkpointDone(id, state) {
+  const a = getActivities(state).find((x) => x.id === id)
+  return !!(a && a.done)
 }

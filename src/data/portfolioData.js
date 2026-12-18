@@ -20,7 +20,8 @@ import {
   P18_REFLECTION,
   P19_REFLECTION,
 } from './reflectionQuestions.js'
-import { REFLECTION_QUESTIONS as P13_REFLECTION, DATASHEET_ITEMS, SCENARIOS } from '../pages/p13/p13Data.js'
+import { DATASHEET_ITEMS, SCENARIOS, CHAR_QUIZ } from '../pages/p13/p13Data.js'
+import { REFLECTION_QUESTION as EXPLORER_REFLECTION } from '../pages/labs/camera-explorer/labData.js'
 import { RES, FPS, FOV, IFACE, evaluate, ownCamDone } from '../pages/p13/ownCamOps.js'
 import { CAMERA_WORKSHOP } from '../pages/labs/workshop/ticketsCamera.js'
 import { IMAGE_WORKSHOP } from '../pages/labs/workshop/ticketsImage.js'
@@ -120,6 +121,14 @@ function buildQuiz(username, todo) {
       total: DATASHEET_ITEMS.length,
       answered: DATASHEET_ITEMS.filter((i) => ds[i.id]).length,
       correct: DATASHEET_ITEMS.filter((i) => ds[i.id] === i.answer).length,
+      to: '/pembelajaran/p13',
+    },
+    {
+      module: 'Camera',
+      name: 'Karakteristik Kamera',
+      total: CHAR_QUIZ.length,
+      answered: CHAR_QUIZ.filter((q) => obj(p13.charQuiz)[q.id]).length,
+      correct: CHAR_QUIZ.filter((q) => obj(p13.charQuiz)[q.id] === q.answer).length,
       to: '/pembelajaran/p13',
     },
     {
@@ -464,7 +473,6 @@ function buildOptimization(username, todo, sum) {
 
 // ---------- 8. Refleksi ----------
 const MODULE_REFLECTIONS = [
-  { id: 'p13', questions: P13_REFLECTION },
   { id: 'p14', questions: P14_REFLECTION },
   { id: 'p15', questions: P15_REFLECTION },
   { id: 'p16', questions: P16_REFLECTION },
@@ -474,12 +482,21 @@ const MODULE_REFLECTIONS = [
 ]
 
 function buildReflections(username, todo, lab) {
-  const units = MODULE_REFLECTIONS.map((m) => {
+  // P13 tidak lagi punya refleksi sendiri; refleksinya ada di Camera Explorer (Mission 01).
+  let ex = {}
+  try { ex = obj(JSON.parse(localStorage.getItem(`cv-amr-lab-camera-explorer-v2:${username}`) || '{}')) } catch { ex = {} }
+  const explorerUnit = {
+    title: 'Materi Camera: Camera Explorer',
+    items: [{ question: EXPLORER_REFLECTION, answer: str(ex.reflection).trim() }],
+    saved: !!ex.reflectionSaved,
+    to: '/pembelajaran/p13',
+  }
+  const units = [explorerUnit, ...MODULE_REFLECTIONS.map((m) => {
     const st = moduleState(username, m.id)
     const answers = obj(st.reflection)
     const items = m.questions.map((q) => ({ question: q.text, answer: str(answers[q.id]).trim() }))
     return { title: `Materi ${moduleTitle(m.id)}`, items, saved: !!st.reflectionSaved, to: `/pembelajaran/${m.id}` }
-  })
+  })]
   // Refleksi bengkel pada Virtual Lab (satu pertanyaan tiap bengkel).
   const cam = lab.labs[0].stages[0].workshop
   const img = lab.labs[1].stages[0].workshop

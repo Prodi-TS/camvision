@@ -8,6 +8,9 @@ const INITIAL = {
   datasheet: {},
   lidar: {},
   ownCam: {},
+  charQuiz: {},
+  videoDone: false,
+  videoTime: 0,
   reflection: { r1: '', r2: '', r3: '', r4: '', r5: '' },
   reflectionSaved: false,
 }

@@ -579,3 +579,28 @@
     padding: 20px;
   }
 }
+
+/* ---------- Video pembelajaran interaktif ---------- */
+.p13 .video-lesson { display: grid; gap: 14px; }
+.p13 .video-lesson__frame {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+  background: #0c1a2b; scroll-margin-top: 90px;
+}
+.p13 .video-lesson__frame iframe,
+.p13 .video-lesson__frame > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.p13 .video-lesson__empty { display: grid; place-items: center; padding: 24px; text-align: center; color: #cbd5e1; }
+.p13 .video-quiz { display: grid; gap: 14px; scroll-margin-top: 90px; }
+.p13 .video-quiz__tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.p13 .video-quiz__tab {
+  display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid rgba(13, 122, 148, 0.35); background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.p13 .video-quiz__tab small { display: block; opacity: 0.7; font-size: 12px; }
+.p13 .video-quiz__tab.is-active { border-color: #0d7a94; background: rgba(13, 122, 148, 0.12); }
+.p13 .video-quiz__no {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 700; font-size: 13px; background: #0d7a94; color: #fff;
+}
+.p13 .video-quiz__tab.is-done .video-quiz__no { background: #16a34a; }
+.p13 .video-quiz__panel { border: 1px solid rgba(13, 122, 148, 0.35); border-radius: 14px; padding: 16px; }
+.p13 .video-quiz__panel h3 { margin: 0 0 4px; }
