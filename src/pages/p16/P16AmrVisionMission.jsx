@@ -385,3 +385,18 @@ export default function P16AmrVisionMission() {
     </div>
   )
 }
+
+// Dipakai halaman Pembelajaran Vision Pipeline (video + pop-up).
+export const P16_MODULE = {
+  id: 'p16',
+  title: 'AMR Vision Mission',
+  stage: 'Putuskan Gerak',
+  quizTitle: 'Cek Pemahaman: Misi AMR',
+  quizHint: 'Pilih jawaban yang tepat.',
+  QUIZ,
+  QUIZ_WRONG,
+  REFLECTION: REFLECTION_QUESTIONS,
+  KESIMPULAN,
+  useStore: useP16State,
+  getActivities,
+}

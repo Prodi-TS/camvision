@@ -36,7 +36,7 @@ export default function VisionPipelineLab({ lab }) {
       title: 'Olah Gambar',
       about: 'Selesaikan tiket kerusakan pada filter citra (gambar simulasi), lalu coba filter langsung pada webcam di Lab Filter Webcam.',
       done: workshopProgress(IMAGE_WORKSHOP, workshop.state).finished,
-      materi: { to: '/pembelajaran/p14', label: 'Image Processing' },
+      materi: { to: '/pembelajaran/vision-pipeline', label: 'Vision Pipeline' },
       render: () => (
         <>
           <WorkshopLab lab={WORKSHOP_LAB} embedded store={workshop} />
@@ -60,7 +60,7 @@ export default function VisionPipelineLab({ lab }) {
       title: 'Deteksi Objek',
       about: 'Pisahkan objek dari latar, lihat kotak, kontur, dan titik pusatnya, lalu ajari model mengenali kubus target. Butuh webcam USB.',
       done: !!p15.state.labDone,
-      materi: { to: '/pembelajaran/p15', label: 'Object Detection' },
+      materi: { to: '/pembelajaran/vision-pipeline', label: 'Vision Pipeline' },
       render: () => <ObjectDetectionStage state={p15.state} update={p15.update} />,
     },
     {
@@ -68,7 +68,7 @@ export default function VisionPipelineLab({ lab }) {
       title: 'Misi AMR',
       about: 'Ubah posisi titik pusat objek menjadi keputusan gerak (SEARCH, TURN, MOVE FORWARD, STOP), lalu catat lima kondisi misi. Butuh webcam USB.',
       done: !!p16.state.labDone,
-      materi: { to: '/pembelajaran/p16', label: 'AMR Vision Mission' },
+      materi: { to: '/pembelajaran/vision-pipeline', label: 'Vision Pipeline' },
       render: () => <AmrMissionStage state={p16.state} update={p16.update} />,
     },
   ]

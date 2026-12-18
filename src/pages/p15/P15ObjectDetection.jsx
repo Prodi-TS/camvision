@@ -349,3 +349,18 @@ export default function P15ObjectDetection() {
     </div>
   )
 }
+
+// Dipakai halaman Pembelajaran Vision Pipeline (video + pop-up).
+export const P15_MODULE = {
+  id: 'p15',
+  title: 'Object Detection',
+  stage: 'Kenali Objek',
+  quizTitle: 'Cek Pemahaman: Deteksi Objek',
+  quizHint: 'Pilih jawaban yang tepat.',
+  QUIZ,
+  QUIZ_WRONG,
+  REFLECTION: REFLECTION_QUESTIONS,
+  KESIMPULAN,
+  useStore: useP15State,
+  getActivities,
+}

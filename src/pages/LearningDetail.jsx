@@ -6,17 +6,18 @@ import ProgressBar from '../components/ProgressBar.jsx'
 import Icon from '../components/Icon.jsx'
 import NotFound from './NotFound.jsx'
 import P13Camera from './p13/P13Camera.jsx'
-import P14ImageProcessing from './p14/P14ImageProcessing.jsx'
+import VisionPipelineLearning from './vision/VisionPipelineLearning.jsx'
 import P19VisionOptimization from './p19/P19VisionOptimization.jsx'
 import P18VisionAnalysis from './p18/P18VisionAnalysis.jsx'
 import P17VisionTesting from './p17/P17VisionTesting.jsx'
-import P16AmrVisionMission from './p16/P16AmrVisionMission.jsx'
-import P15ObjectDetection from './p15/P15ObjectDetection.jsx'
 import { LabParentBar } from '../components/LabParent.jsx'
 import { learningModules } from '../data/learningData.js'
 
 export default function LearningDetail() {
   const { id } = useParams()
+  // P14, P15, dan P16 dipelajari dalam satu halaman: video Vision Pipeline + pop-up kuis.
+  if (['vision-pipeline', 'p14', 'p15', 'p16'].includes(id)) return <VisionPipelineLearning />
+
   const module = learningModules.find((m) => m.id === id)
 
   if (!module) {
@@ -31,15 +32,6 @@ export default function LearningDetail() {
   }
 
   // P14 sampai P19 memiliki halaman pembelajaran sendiri.
-  if (module.id === 'p14') {
-    return <P14ImageProcessing />
-  }
-  if (module.id === 'p15') {
-    return <P15ObjectDetection />
-  }
-  if (module.id === 'p16') {
-    return <P16AmrVisionMission />
-  }
   if (module.id === 'p17') {
     return (
       <>

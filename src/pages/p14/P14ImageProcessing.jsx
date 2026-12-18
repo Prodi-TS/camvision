@@ -397,3 +397,18 @@ export default function P14ImageProcessing() {
     </div>
   )
 }
+
+// Dipakai halaman Pembelajaran Vision Pipeline (video + pop-up).
+export const P14_MODULE = {
+  id: 'p14',
+  title: 'Image Processing',
+  stage: 'Olah Gambar',
+  quizTitle: 'Pilih Filter yang Tepat',
+  quizHint: 'Pilih filter yang cocok untuk setiap kebutuhan robot.',
+  QUIZ,
+  QUIZ_WRONG,
+  REFLECTION: REFLECTION_QUESTIONS,
+  KESIMPULAN,
+  useStore: useP14State,
+  getActivities,
+}

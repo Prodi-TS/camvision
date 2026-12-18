@@ -5,14 +5,39 @@ import StatusBadge from '../components/StatusBadge.jsx'
 import Icon from '../components/Icon.jsx'
 import { LabParentTag } from '../components/LabParent.jsx'
 import useModuleProgress from '../data/useModuleProgress.js'
+import { statusOf } from '../data/progressStore.js'
+
+// P14, P15, dan P16 dipelajari dalam satu halaman Vision Pipeline, jadi tampil sebagai satu kartu.
+const VP_IDS = ['p14', 'p15', 'p16']
+function mergeVisionPipeline(modules) {
+  const vp = modules.filter((m) => VP_IDS.includes(m.id))
+  if (vp.length === 0) return modules
+  const progress = Math.round(vp.reduce((s, m) => s + m.progress, 0) / vp.length)
+  const card = {
+    id: 'vision-pipeline',
+    title: 'Vision Pipeline',
+    description: 'Image Processing, Object Detection, dan AMR Vision Mission dalam satu video.',
+    icon: 'robot',
+    progress,
+    status: statusOf(progress),
+    parentOf: 'p14',
+  }
+  const out = []
+  modules.forEach((m) => {
+    if (m.id === 'p14') out.push(card)
+    else if (!VP_IDS.includes(m.id)) out.push(m)
+  })
+  return out
+}
 
 export default function Learning() {
-  const { modules: learningModules } = useModuleProgress()
+  const { modules } = useModuleProgress()
+  const learningModules = mergeVisionPipeline(modules)
   return (
     <div className="page">
       <PageHeader
         title="Pembelajaran"
-        description="Tujuh materi, dari Camera sampai Vision Optimization."
+        description="Materi dari Camera sampai Vision Optimization."
         icon="book"
       />
 
@@ -27,7 +52,7 @@ export default function Learning() {
             </div>
             <h2>{m.title}</h2>
             <p>{m.description}</p>
-            <LabParentTag moduleId={m.id} />
+            <LabParentTag moduleId={m.parentOf || m.id} hideStage={!!m.parentOf} />
             <div className="item-card__action">
               <Button to={`/pembelajaran/${m.id}`}>{m.progress > 0 ? 'Lanjutkan' : 'Mulai'}</Button>
             </div>

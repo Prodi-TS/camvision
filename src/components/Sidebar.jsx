@@ -28,6 +28,11 @@ const LEARNING_TREE = (() => {
       tree.push(m)
       return
     }
+    // Vision Pipeline punya satu halaman pembelajaran untuk P14, P15, dan P16.
+    if (info.lab.id === 'vision-pipeline-lab') {
+      if (same[0].id === m.id) tree.push({ id: 'vision-pipeline', title: 'Vision Pipeline' })
+      return
+    }
     if (same[0].id === m.id) tree.push({ label: info.lab.shortTitle, children: same })
   })
   return tree

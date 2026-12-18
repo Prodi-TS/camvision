@@ -7,7 +7,7 @@ import useModuleProgress from '../data/useModuleProgress.js'
 import './lab-parent.css'
 
 // Keterangan kecil "Lab induk" untuk satu materi (dipakai di kartu dan halaman materi).
-export function LabParentTag({ moduleId }) {
+export function LabParentTag({ moduleId, hideStage = false }) {
   const info = labOfModule(moduleId)
   if (!info) return null
   return (
@@ -15,7 +15,7 @@ export function LabParentTag({ moduleId }) {
       <span className="lab-parent-tag__label">Lab induk</span>
       <span className="lab-parent-tag__name">
         <strong>{info.lab.title}</strong>
-        {info.stageLabel && <span className="lab-parent-tag__stage"> · {info.stageLabel}</span>}
+        {!hideStage && info.stageLabel && <span className="lab-parent-tag__stage"> · {info.stageLabel}</span>}
       </span>
     </p>
   )
