@@ -194,10 +194,10 @@ export default function P16AmrVisionMission() {
               hanya bekerja bila ukuran asli targetnya tetap, dan hasilnya hanya perkiraan.
             </p>
             <p>
-              <strong>Kalibrasi jarak.</strong> Rumus jarak memakai panjang fokus kamera dalam piksel, dan
-              angkanya berbeda tiap kamera. Untuk mengkalibrasi: letakkan kubus pada jarak yang kamu ukur
-              dengan penggaris (misalnya 30 cm), lalu catat tinggi kotaknya. Dari satu titik itu, panjang
-              fokus bisa dihitung, dan jarak di titik lain menjadi lebih akurat.
+              <strong>Kalibrasi jarak.</strong> Setiap kamera berbeda, jadi perkiraan jarak perlu dicocokkan
+              dulu. Caranya: letakkan kubus pada jarak yang kamu ukur dengan penggaris (misalnya 30 cm),
+              lalu catat tinggi kotaknya. Dari satu contoh itu, jarak di titik lain bisa diperkirakan
+              lebih tepat.
             </p>
           </Card>
 
@@ -220,12 +220,15 @@ export default function P16AmrVisionMission() {
                 </div>
               ))}
             </dl>
-            <p className="note-box">
-              <strong>Padanan di ROS (hanya informasi):</strong> keputusan diubah menjadi pesan{' '}
+            <details className="note-box ros-extra">
+              <summary>Untuk yang penasaran: versi ROS-nya (boleh dilewati)</summary>
+              <p>
+              Keputusan diubah menjadi pesan{' '}
               <code>geometry_msgs/Twist</code> yang dikirim ke topik <code>/cmd_vel</code>. Isinya dua angka
               utama: <code>linear.x</code> (maju, m/s) dan <code>angular.z</code> (berputar, rad/s).
               Nilai positif pada <code>angular.z</code> berarti berputar ke kiri.
-            </p>
+              </p>
+            </details>
           </Card>
 
           <Card className="material-grid__wide">

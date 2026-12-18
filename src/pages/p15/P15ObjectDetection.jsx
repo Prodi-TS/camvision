@@ -200,11 +200,14 @@ export default function P15ObjectDetection() {
               sisi kiri gambar. Bila x besar, misalnya (240, 120), objek ada di sisi kanan. Robot membandingkan
               x centroid dengan 160 untuk memutuskan arah, seperti yang dilakukan di AMR Vision Mission.
             </p>
-            <p className="note-box">
-              <strong>Padanan di ROS (hanya informasi):</strong> di OpenCV, kontur dicari dengan{' '}
+            <details className="note-box ros-extra">
+              <summary>Untuk yang penasaran: versi ROS-nya (boleh dilewati)</summary>
+              <p>
+              Di OpenCV, kontur dicari dengan{' '}
               <code>cv2.findContours</code>, kotak dengan <code>cv2.boundingRect</code>, dan centroid dihitung dari{' '}
               <code>cv2.moments</code> (cx = m10 / m00, cy = m01 / m00).
-            </p>
+              </p>
+            </details>
           </Card>
 
           <Card className="material-grid__wide">
@@ -216,12 +219,15 @@ export default function P15ObjectDetection() {
               terdekat. Inilah bentuk paling sederhana dari pembelajaran mesin. Model yang dipakai robot
               sungguhan lebih besar, tetapi prinsipnya sama: belajar dari data berlabel.
             </p>
-            <p className="note-box">
-              <strong>Padanan di ROS (hanya informasi):</strong> hasil deteksi dikirim sebagai pesan
+            <details className="note-box ros-extra">
+              <summary>Untuk yang penasaran: versi ROS-nya (boleh dilewati)</summary>
+              <p>
+              Hasil deteksi dikirim sebagai pesan
               seperti <code>vision_msgs/Detection2DArray</code>, berisi kotak pembatas, label, dan skor
               kepercayaan. Pada robot sungguhan, deteksi sering memakai jaringan saraf seperti YOLO. Di lab
               ini kamu melatih model sendiri dengan k-NN.
-            </p>
+              </p>
+            </details>
           </Card>
 
         </div>

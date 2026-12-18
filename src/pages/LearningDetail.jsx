@@ -32,28 +32,13 @@ export default function LearningDetail() {
 
   // P14 sampai P19 memiliki halaman pembelajaran sendiri.
   if (module.id === 'p14') {
-    return (
-      <>
-        <LabParentBar moduleId="p14" />
-        <P14ImageProcessing />
-      </>
-    )
+    return <P14ImageProcessing />
   }
   if (module.id === 'p15') {
-    return (
-      <>
-        <LabParentBar moduleId="p15" />
-        <P15ObjectDetection />
-      </>
-    )
+    return <P15ObjectDetection />
   }
   if (module.id === 'p16') {
-    return (
-      <>
-        <LabParentBar moduleId="p16" />
-        <P16AmrVisionMission />
-      </>
-    )
+    return <P16AmrVisionMission />
   }
   if (module.id === 'p17') {
     return (

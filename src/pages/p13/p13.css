@@ -655,3 +655,16 @@
 @media (max-width: 520px) { .p13-modal .explore-btns { grid-template-columns: 1fr; } }
 .p13-modal .explore__stage .info-panel { margin-top: 12px; text-align: left; }
 .p13-modal .explore__stage .lab-count { margin: 8px 0 0; text-align: left; }
+
+/* Catatan ROS yang bisa dibuka-tutup: tidak mengganggu siswa yang baru belajar. */
+.p13 details.ros-extra { padding: 0; }
+.p13 details.ros-extra > summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  list-style: none;
+}
+.p13 details.ros-extra > summary::-webkit-details-marker { display: none; }
+.p13 details.ros-extra > summary::before { content: '▸ '; }
+.p13 details.ros-extra[open] > summary::before { content: '▾ '; }
+.p13 details.ros-extra > p { margin: 0; padding: 0 14px 12px; }

@@ -21,7 +21,7 @@ const P16_FIELDS = { labDone: false }
 const P14_FIELDS = { labDone: false }
 
 const INTRO =
-  'Satu alur dari gambar kamera sampai keputusan robot: bersihkan gambar, kenali objek, lalu ubah posisi objek menjadi gerak robot. Kerjakan berurutan. Hasil tiap tahap tersimpan, jadi kamu boleh berpindah tahap kapan saja. Lab ini menjadi satu kegiatan praktik untuk TP 3.2.1.'
+  'Satu alur dari gambar kamera sampai keputusan robot: bersihkan gambar, kenali objek, lalu ubah posisi objek menjadi gerak robot. Sebaiknya kerjakan dari Tahap 1. Hasil tiap tahap tersimpan, jadi kamu bisa kembali ke tahap sebelumnya kapan saja.'
 
 export default function VisionPipelineLab({ lab }) {
   const { user } = useAuth()

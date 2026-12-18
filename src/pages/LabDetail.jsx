@@ -55,7 +55,6 @@ export default function LabDetail() {
   if (lab.id === 'vision-pipeline-lab') {
     return (
       <>
-        <LabMateriCard labId={lab.id} />
         <VisionPipelineLab lab={lab} />
       </>
     )

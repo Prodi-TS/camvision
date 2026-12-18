@@ -44,7 +44,7 @@ const QUIZ = [
       'RGB tidak bisa dibaca oleh komputer.',
     ],
     answer: 'Hue memisahkan jenis warna dari tingkat terang-gelapnya, jadi lebih tahan perubahan cahaya.',
-    ok: 'Benar. Saat cahaya berubah, Value berubah paling banyak sedangkan Hue relatif tetap.',
+    ok: 'Benar. Saat cahaya berubah, Value berubah paling banyak sedangkan Hue hampir tidak berubah.',
   },
 ]
 const QUIZ_WRONG = 'Belum tepat. Baca lagi materi tentang operasi citra, lalu coba pilihan lain.'
@@ -223,22 +223,25 @@ export default function P14ImageProcessing() {
               <strong>Hue itu lingkaran, bukan garis.</strong> Warna tersusun melingkar: merah di
               0°, kuning sekitar 60°, hijau 120°, biru 240°, lalu kembali ke merah di 360°. Karena
               itu merah tidak bisa ditulis satu rentang biasa. Rentangnya melewati titik 0°, misalnya
-              340° sampai 10°, jadi H min boleh lebih besar dari H max. Catatan: OpenCV memakai
-              setengah dari derajat ini (H 0–179), jadi 340° menjadi 170.
+              340° sampai 10°, jadi H min boleh lebih besar dari H max.
             </p>
             <p>
               <strong>Cahaya mengubah angkanya.</strong> Saat cahaya redup, Value turun dan Saturation
-              ikut berubah, sedangkan Hue relatif tetap. Sisi-sisi kubus yang menghadap arah cahaya
+              ikut berubah, sedangkan Hue hampir tidak berubah. Sisi-sisi kubus yang menghadap arah cahaya
               berbeda juga punya terang berbeda, sehingga satu kubus bisa terdiri dari beberapa nilai
               V. Karena itu batas V min dan S min tidak boleh terlalu ketat.
             </p>
-            <p className="note-box">
-              <strong>Padanan di ROS (hanya informasi):</strong> gambar dari kamera dikirim sebagai
+            <details className="note-box ros-extra">
+              <summary>Untuk yang penasaran: versi ROS-nya (boleh dilewati)</summary>
+              <p>
+              Gambar dari kamera dikirim sebagai
               pesan <code>sensor_msgs/Image</code>. Node memakai <code>cv_bridge</code> untuk
               mengubahnya menjadi gambar OpenCV, lalu memakai <code>cv2.cvtColor</code>,{' '}
               <code>cv2.threshold</code>, <code>cv2.Canny</code>, dan <code>cv2.inRange</code> untuk
-              operasi seperti di lab ini.
-            </p>
+              operasi seperti di lab ini. OpenCV memakai setengah dari derajat Hue (H 0–179), jadi
+              340° ditulis 170.
+              </p>
+            </details>
           </Card>
 
           <Card className="material-grid__wide">
@@ -257,11 +260,14 @@ export default function P14ImageProcessing() {
                 <dd>Erode mengikis tepi area putih sehingga bintik kecil hilang. Dilate lalu menggemukkan area yang tersisa, sehingga kubus kembali ke ukuran semula.</dd>
               </div>
             </dl>
-            <p className="note-box">
-              <strong>Padanan di ROS (hanya informasi):</strong> di OpenCV, ini{' '}
+            <details className="note-box ros-extra">
+              <summary>Untuk yang penasaran: versi ROS-nya (boleh dilewati)</summary>
+              <p>
+              Di OpenCV, ini{' '}
               <code>cv2.GaussianBlur</code>, <code>cv2.erode</code>, dan <code>cv2.dilate</code>{' '}
               (atau <code>cv2.morphologyEx</code>) yang dipanggil di dalam node pengolah gambar.
-            </p>
+              </p>
+            </details>
           </Card>
         </div>
 

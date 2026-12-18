@@ -565,7 +565,7 @@ export default function WorkshopLab({ lab, embedded = false, store, beforeTicket
             }
           }}
         >
-          Ulangi dari awal
+          Ulangi tiket dari awal
         </Button>
       </div>
     </div>
