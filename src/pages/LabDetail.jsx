@@ -41,8 +41,13 @@ export default function LabDetail() {
     return (
       <>
         <LabMateriCard labId={lab.id} />
-        <WorkshopLab lab={lab} beforeTickets={lab.id === 'camera-explorer' ? <TerminalPractice /> : null} />
+        <WorkshopLab lab={lab} />
         {lab.id === 'camera-explorer' && <OwnCameraSection />}
+        {lab.id === 'camera-explorer' && (
+          <div className="page">
+            <TerminalPractice />
+          </div>
+        )}
       </>
     )
   }

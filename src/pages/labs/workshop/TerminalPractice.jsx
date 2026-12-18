@@ -5,7 +5,7 @@ import StatusBadge from '../../../components/StatusBadge.jsx'
 import RosTerminal from '../../../components/ros/RosTerminal.jsx'
 import { useAuth } from '../../../auth.jsx'
 
-// Latihan Terminal ROS 2 (sebelum tiket bengkel kamera).
+// Latihan Terminal ROS 2 (paling bawah halaman Virtual Lab Camera Explorer).
 // Jawaban dicek dari HASIL perintah (perintah yang berhasil dijalankan), bukan teks persis.
 // Menambah langkah: tambahkan objek baru di STEPS.
 const is = (argv, ...want) => want.every((w, i) => argv[i] === w)
@@ -101,7 +101,7 @@ export default function TerminalPractice() {
         <div className="section-head">
           <div>
             <h2>Latihan Terminal ROS 2</h2>
-            <p>Sebelum memperbaiki robot, kenali dulu cara teknisi memeriksa kamera lewat terminal. Ketik perintahnya sendiri.</p>
+            <p>Latih perintah yang dipakai teknisi untuk memeriksa kamera lewat terminal robot. Ketik perintahnya sendiri.</p>
           </div>
           <StatusBadge status={percent === 100 ? 'Selesai' : percent ? 'Sedang dipelajari' : 'Belum dimulai'} />
         </div>
@@ -138,7 +138,7 @@ export default function TerminalPractice() {
             )}
           </div>
         ) : (
-          <p className="hint hint--ok">Latihan selesai. Sekarang pakai terminal untuk memeriksa robot di tiket bengkel di bawah.</p>
+          <p className="hint hint--ok">Latihan selesai. Perintah yang sama bisa kamu pakai lewat tombol Cek terminal di setiap tiket bengkel.</p>
         )}
 
         <RosTerminal onCommand={onCommand} quick={hint && cur ? [cur.cmd] : []} />
