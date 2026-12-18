@@ -631,3 +631,27 @@
 .lab1 .explore__group { margin: 4px 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #0d7a94; }
 .lab1 .explore__group + .part-tabs { margin-bottom: 10px; }
 .p13-modal .info-panel .param-detail__value { font-family: inherit; font-size: 15px; font-weight: 600; color: #475569; margin-left: 6px; }
+
+/* Tombol besar di pop-up Explore Camera */
+.p13-modal .explore__lead { margin: 0 0 10px; font-size: 15px; }
+.p13-modal .explore-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.p13-modal .explore-btn {
+  display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 14px;
+  font: inherit; font-size: 16px; font-weight: 700; text-align: left; cursor: pointer;
+  color: #0b4f60; background: #e6f6fa; border: 2px solid #0d7a94; border-radius: 12px;
+  box-shadow: 0 3px 0 #0d7a94; transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+}
+.p13-modal .explore-btn:hover { background: #cdeff6; }
+.p13-modal .explore-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0d7a94; }
+.p13-modal .explore-btn:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+.p13-modal .explore-btn__mark { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #fff; font-size: 15px; }
+.p13-modal .explore-btn:not(.is-seen) { animation: explore-nudge 1.6s ease-in-out infinite; }
+.p13-modal .explore-btn.is-seen { background: #ecfdf5; border-color: #16a34a; color: #166534; box-shadow: 0 3px 0 #16a34a; animation: none; }
+.p13-modal .explore-btn.is-seen .explore-btn__mark { background: #16a34a; color: #fff; }
+.p13-modal .explore-btn.is-active { background: #0d7a94; border-color: #0b4f60; color: #fff; box-shadow: 0 3px 0 #0b4f60; }
+.p13-modal .explore-btn.is-active .explore-btn__mark { background: #fff; color: #0d7a94; }
+@keyframes explore-nudge { 0%, 100% { box-shadow: 0 3px 0 #0d7a94, 0 0 0 0 rgba(13, 122, 148, 0.35); } 50% { box-shadow: 0 3px 0 #0d7a94, 0 0 0 6px rgba(13, 122, 148, 0); } }
+@media (prefers-reduced-motion: reduce) { .p13-modal .explore-btn:not(.is-seen) { animation: none; } }
+@media (max-width: 520px) { .p13-modal .explore-btns { grid-template-columns: 1fr; } }
+.p13-modal .explore__stage .info-panel { margin-top: 12px; text-align: left; }
+.p13-modal .explore__stage .lab-count { margin: 8px 0 0; text-align: left; }

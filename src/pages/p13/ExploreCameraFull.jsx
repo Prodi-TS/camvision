@@ -56,38 +56,6 @@ export default function ExploreCameraFull({ state, update }) {
       <div className="explore__stage">
         <CameraDiagram activeId={highlight} onSelect={pickPart} mode="explore" />
         <p className="explore__hint">Klik bagian kamera, lalu klik juga karakteristiknya.</p>
-      </div>
-
-      <div className="explore__side">
-        <p className="explore__group">Bagian kamera</p>
-        <div className="part-tabs" role="group" aria-label="Pilih bagian kamera">
-          {PARTS.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              className={`part-tab${part && part.id === p.id ? ' is-active' : ''}${state.partsExplored.includes(p.id) ? ' is-seen' : ''}`}
-              aria-pressed={!!(part && part.id === p.id)}
-              onClick={() => pickPart(p.id)}
-            >
-              {p.name}
-            </button>
-          ))}
-        </div>
-        <p className="explore__group">Karakteristik</p>
-        <div className="part-tabs" role="group" aria-label="Pilih karakteristik kamera">
-          {CHARS.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              className={`part-tab${ch && ch.id === c.id ? ' is-active' : ''}${state.paramsSeen.includes(c.id) ? ' is-seen' : ''}`}
-              aria-pressed={!!(ch && ch.id === c.id)}
-              onClick={() => pickChar(c.id)}
-            >
-              {c.name}
-            </button>
-          ))}
-        </div>
-
         <div className="info-panel" aria-live="polite">
           {part && (
             <>
@@ -121,6 +89,42 @@ export default function ExploreCameraFull({ state, update }) {
         <p className="lab-count">
           Sudah diperiksa: <strong>{seen}/{PARTS.length + CHARS.length}</strong>
         </p>
+      </div>
+
+      <div className="explore__side">
+        <p className="explore__lead">Klik <strong>setiap tombol</strong> di bawah ini untuk membaca penjelasannya.</p>
+        <p className="explore__group">Bagian kamera</p>
+        <div className="explore-btns" role="group" aria-label="Pilih bagian kamera">
+          {PARTS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              className={`explore-btn${part && part.id === p.id ? ' is-active' : ''}${state.partsExplored.includes(p.id) ? ' is-seen' : ''}`}
+              aria-pressed={!!(part && part.id === p.id)}
+              onClick={() => pickPart(p.id)}
+            >
+              <span className="explore-btn__mark" aria-hidden="true">{state.partsExplored.includes(p.id) ? '✓' : '👆'}</span>
+              {p.name}
+            </button>
+          ))}
+        </div>
+        <p className="explore__group">Karakteristik</p>
+        <div className="explore-btns" role="group" aria-label="Pilih karakteristik kamera">
+          {CHARS.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              className={`explore-btn${ch && ch.id === c.id ? ' is-active' : ''}${state.paramsSeen.includes(c.id) ? ' is-seen' : ''}`}
+              aria-pressed={!!(ch && ch.id === c.id)}
+              onClick={() => pickChar(c.id)}
+            >
+              <span className="explore-btn__mark" aria-hidden="true">{state.paramsSeen.includes(c.id) ? '✓' : '👆'}</span>
+              {c.name}
+            </button>
+          ))}
+        </div>
+
+
       </div>
     </div>
   )
