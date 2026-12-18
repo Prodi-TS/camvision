@@ -7,7 +7,6 @@ import StatusBadge from '../../components/StatusBadge.jsx'
 import { useAuth } from '../../auth.jsx'
 import { saveProgress } from '../../data/progressStore.js'
 import { P15_REFLECTION as REFLECTION_QUESTIONS } from '../../data/reflectionQuestions.js'
-import DetectLab from './DetectLab.jsx'
 import '../p13/p13.css'
 
 // ---------- Konten P15 ----------
@@ -78,7 +77,6 @@ function getActivities(state) {
   const reflectionDone = state.reflectionSaved && REFLECTION_QUESTIONS.every((q) => (state.reflection[q.id] || '').trim().length > 0)
   return [
     { id: 'materi', label: 'Materi', done: state.materiDone },
-    { id: 'lab', label: 'Lab Deteksi dan Latih Model', done: state.labDone },
     { id: 'quiz', label: 'Cek Pemahaman', done: quizDone },
     { id: 'refleksi', label: 'Refleksi', done: reflectionDone },
   ]
@@ -226,61 +224,6 @@ export default function P15ObjectDetection() {
             </p>
           </Card>
 
-          <Card className="material-grid__wide">
-            <h3>E. Empat Kasus Deteksi yang Sering Salah</h3>
-            <p>
-              Deteksi tidak selalu benar. Empat kasus berikut sering muncul saat kamu memakai kubus
-              berwarna di lab. Kenali gejalanya, pahami penyebabnya, lalu coba perbaikannya di lab webcam.
-            </p>
-            <dl className="char-list">
-              <div className="char-list__row">
-                <dt>1. Dua kubus menyatu menjadi satu kotak</dt>
-                <dd>
-                  <strong>Gejala:</strong> dua kubus yang berdekatan hanya mendapat satu kotak pembatas,
-                  lebar dan besar.<br />
-                  <strong>Penyebab:</strong> piksel mask kedua kubus bersentuhan, sehingga dikelompokkan
-                  sebagai satu objek.<br />
-                  <strong>Perbaikan:</strong> beri jarak antar kubus, atau naikkan kamera agar sela di antara
-                  kubus terlihat.
-                </dd>
-              </div>
-              <div className="char-list__row">
-                <dt>2. Benda besar ikut terdeteksi</dt>
-                <dd>
-                  <strong>Gejala:</strong> permukaan meja atau kardus muncul sebagai objek raksasa.<br />
-                  <strong>Penyebab:</strong> warnanya masuk rentang HSV target, dan ukurannya melewati batas
-                  luas minimum.<br />
-                  <strong>Perbaikan:</strong> perketat batas warna (terutama kepekatan), atau ajarkan model
-                  bahwa objek sebesar itu bukan target.
-                </dd>
-              </div>
-              <div className="char-list__row">
-                <dt>3. Kotak merah kecil dikira kubus target</dt>
-                <dd>
-                  <strong>Gejala:</strong> benda merah berukuran lain mendapat label target dengan skor
-                  cukup tinggi.<br />
-                  <strong>Penyebab:</strong> contoh "bukan target" yang kamu berikan belum memuat benda
-                  merah berukuran lain, sehingga model hanya melihat warna yang sama.<br />
-                  <strong>Perbaikan:</strong> tambahkan contoh "bukan target" dengan warna sama tetapi
-                  ukuran berbeda.
-                </dd>
-              </div>
-              <div className="char-list__row">
-                <dt>4. Kubus target dekat kamera dikira bukan target</dt>
-                <dd>
-                  <strong>Gejala:</strong> kubus yang benar tidak dikenali ketika didekatkan ke kamera.<br />
-                  <strong>Penyebab:</strong> semakin dekat, kubus tampak semakin besar. Contoh latihmu
-                  hanya dari satu jarak, sehingga ukuran besar dianggap asing.<br />
-                  <strong>Perbaikan:</strong> kumpulkan contoh target dari beberapa jarak.
-                </dd>
-              </div>
-            </dl>
-            <p className="note-box">
-              <strong>Pola yang sama:</strong> kasus 3 dan 4 bukan salah rumus, melainkan salah data.
-              Model hanya sebaik contoh yang diberikan. Contoh yang kurang beragam menghasilkan
-              keputusan yang rapuh.
-            </p>
-          </Card>
         </div>
 
         <div className="p13-section__action">
@@ -291,18 +234,6 @@ export default function P15ObjectDetection() {
           )}
         </div>
       </section>
-
-      <Card className="activity">
-        <SectionHead title="Lab Deteksi dan Latih Model" badge="WEBCAM USB">
-          Temukan objek di depan webcam, beri label pada contohnya, lalu uji model yang kamu latih.
-        </SectionHead>
-        <DetectLab
-          samples={state.samples}
-          setSamples={(fn) => update((prev) => ({ samples: typeof fn === 'function' ? fn(prev.samples) : fn }))}
-          done={state.labDone}
-          onDone={() => update({ labDone: true })}
-        />
-      </Card>
 
       <Card className="activity">
         <SectionHead title="Cek Pemahaman">

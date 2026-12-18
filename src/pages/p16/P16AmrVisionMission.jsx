@@ -73,7 +73,6 @@ function getActivities(state) {
   const reflectionDone = state.reflectionSaved && REFLECTION_QUESTIONS.every((q) => (state.reflection[q.id] || '').trim().length > 0)
   return [
     { id: 'materi', label: 'Materi', done: state.materiDone },
-    { id: 'lab', label: 'Lab Misi Penglihatan', done: state.labDone },
     { id: 'quiz', label: 'Cek Pemahaman', done: quizDone },
     { id: 'refleksi', label: 'Refleksi', done: reflectionDone },
   ]
@@ -274,16 +273,6 @@ export default function P16AmrVisionMission() {
           )}
         </div>
       </section>
-
-      <Card className="activity">
-        <SectionHead title="Lab Misi Penglihatan" badge="VIRTUAL LAB">
-          Praktik misi dengan webcam dikerjakan di Virtual Lab, tahap Misi AMR.
-        </SectionHead>
-        <p style={{ margin: '0 0 12px' }}>
-          {state.labDone ? 'Lab misi sudah kamu tandai selesai.' : 'Lab misi belum selesai. Kerjakan di Virtual Lab, lalu kembali ke sini untuk Cek Pemahaman dan Refleksi.'}
-        </p>
-        <Button to="/virtual-lab/vision-pipeline-lab?tahap=misi">Buka Lab Misi AMR</Button>
-      </Card>
 
       <Card className="activity">
         <SectionHead title="Cek Pemahaman">

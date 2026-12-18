@@ -7,7 +7,6 @@ import StatusBadge from '../../components/StatusBadge.jsx'
 import { useAuth } from '../../auth.jsx'
 import { saveProgress } from '../../data/progressStore.js'
 import { P14_REFLECTION as REFLECTION_QUESTIONS } from '../../data/reflectionQuestions.js'
-import WebcamLab from './WebcamLab.jsx'
 import '../p13/p13.css'
 
 // ---------- Konten P14 ----------
@@ -89,7 +88,6 @@ function getActivities(state) {
     REFLECTION_QUESTIONS.every((q) => (state.reflection[q.id] || '').trim().length > 0)
   return [
     { id: 'materi', label: 'Materi', done: state.materiDone },
-    { id: 'lab', label: 'Lab Filter Webcam', done: state.labDone },
     { id: 'quiz', label: 'Pilih Filter yang Tepat', done: quizDone },
     { id: 'refleksi', label: 'Refleksi', done: reflectionDone },
   ]
@@ -275,13 +273,6 @@ export default function P14ImageProcessing() {
           )}
         </div>
       </section>
-
-      <Card className="activity">
-        <SectionHead title="Lab Filter Webcam" badge="WEBCAM USB">
-          Coba tiap filter pada gambar langsung dari webcam, lalu isolasi kubus target dengan filter warna.
-        </SectionHead>
-        <WebcamLab done={state.labDone} onDone={() => update({ labDone: true })} />
-      </Card>
 
       <Card className="activity">
         <SectionHead title="Pilih Filter yang Tepat">
