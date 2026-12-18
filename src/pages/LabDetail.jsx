@@ -9,6 +9,7 @@ import VisionTestAnalysisLab from './labs/merged/VisionTestAnalysisLab.jsx'
 import VisionOptimizationLab from './labs/vision-optimization/VisionOptimizationLab.jsx'
 import { LabMateriCard } from '../components/LabParent.jsx'
 import OwnCameraSection from './p13/OwnCameraSection.jsx'
+import TerminalPractice from './labs/workshop/TerminalPractice.jsx'
 import { labs } from '../data/learningData.js'
 
 // Alamat lab lama (sebelum digabung) diarahkan ke tahap yang sesuai pada lab gabungan,
@@ -40,7 +41,7 @@ export default function LabDetail() {
     return (
       <>
         <LabMateriCard labId={lab.id} />
-        <WorkshopLab lab={lab} />
+        <WorkshopLab lab={lab} beforeTickets={lab.id === 'camera-explorer' ? <TerminalPractice /> : null} />
         {lab.id === 'camera-explorer' && <OwnCameraSection />}
       </>
     )

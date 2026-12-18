@@ -5,7 +5,7 @@ export const CAMERA_WORKSHOP = {
   description: 'Bengkel teknisi: robot AMR bermasalah dengan kameranya. Periksa, tentukan penyebab, lalu perbaiki.',
   storageKey: 'cv-amr-lab-camera-workshop',
   intro:
-    'Kamu teknisi di bengkel robot. Setiap tiket adalah satu robot yang kameranya bermasalah. Periksa dulu, baru tentukan penyebabnya, lalu pilih perbaikan yang tepat. Kebutuhan robot: kamera USB, minimal 30 FPS, FOV minimal 60°, resolusi minimal 1280 × 720.',
+    'Kamu teknisi di bengkel robot. Setiap tiket adalah satu robot yang kameranya bermasalah. Periksa dulu (termasuk lewat terminal ROS 2 robot), baru tentukan penyebabnya, lalu pilih perbaikan yang tepat. Kebutuhan robot: kamera USB, minimal 30 FPS, FOV minimal 60°, resolusi minimal 1280 × 720.',
   reflectionQuestion:
     'Sebelum menentukan penyebab, pemeriksaan apa yang paling membantumu, dan mengapa pemeriksaan itu penting dilakukan dulu?',
   tickets: [
@@ -19,6 +19,7 @@ export const CAMERA_WORKSHOP = {
         { id: 'wiring', label: 'Cek sambungan', result: 'Kabel USB kamera menancap di papan ROS robot expansion board. Port USB HUB expansion board kosong.' },
         { id: 'datasheet', label: 'Cek datasheet', result: 'Kamera: Interface USB 2.0, 1920 × 1080, 30 FPS, FOV 70°. Spesifikasi sesuai kebutuhan robot.' },
         { id: 'settings', label: 'Cek pengaturan', result: 'Pengaturan resolusi dan FPS normal. Daftar perangkat video kosong.' },
+        { id: 'terminal', label: 'Cek terminal', terminal: { devices: [], cameraRunning: false }, task: 'Dari terminal robot, cek apakah kamera terbaca dan apakah node kamera berjalan.', quick: ['ls /dev/video*', 'ros2 node list', 'ros2 topic list'] },
       ],
       diagnosis: {
         question: 'Apa penyebab kamera tidak terbaca?',
@@ -50,6 +51,7 @@ export const CAMERA_WORKSHOP = {
         { id: 'wiring', label: 'Cek sambungan', result: 'Kabel kamera tersambung dengan benar ke USB HUB expansion board. Tidak ada kabel longgar.' },
         { id: 'datasheet', label: 'Cek datasheet', result: 'Kamera: USB 2.0, 1920 × 1080, FPS maksimum 15, FOV 70°. Kebutuhan robot: minimal 30 FPS.' },
         { id: 'settings', label: 'Cek pengaturan', result: 'Resolusi 1920 × 1080. FPS terukur 8 sampai 10.' },
+        { id: 'terminal', label: 'Cek terminal', terminal: { fps: 8 }, task: 'Dari terminal robot, ukur FPS kamera yang sebenarnya.', quick: ['ros2 topic list', 'ros2 topic hz /image_raw'] },
       ],
       diagnosis: {
         question: 'Apa penyebab video patah-patah?',
@@ -81,6 +83,7 @@ export const CAMERA_WORKSHOP = {
         { id: 'wiring', label: 'Cek sambungan', result: 'Kabel kamera tersambung ke USB HUB expansion board. Gambar muncul normal.' },
         { id: 'datasheet', label: 'Cek datasheet', result: 'Kamera: USB 2.0, 1920 × 1080, 30 FPS, FOV 30°. Kebutuhan robot: FOV minimal 60°.' },
         { id: 'settings', label: 'Cek pengaturan', result: 'Resolusi dan FPS normal. Kamera menghadap lurus ke depan.' },
+        { id: 'terminal', label: 'Cek terminal', terminal: {}, task: 'Dari terminal robot, cek FPS dan resolusi gambar. Ingat: tidak semua masalah kamera terlihat dari terminal.', quick: ['ros2 topic hz /image_raw', 'ros2 topic echo /image_raw --once --field width'] },
       ],
       diagnosis: {
         question: 'Apa penyebab kubus di samping tidak terlihat?',
@@ -112,6 +115,7 @@ export const CAMERA_WORKSHOP = {
         { id: 'wiring', label: 'Cek sambungan', result: 'Kabel kamera tersambung dengan benar ke USB HUB expansion board.' },
         { id: 'datasheet', label: 'Cek datasheet', result: 'Kamera: USB 2.0, resolusi maksimum 160 × 120, 30 FPS, FOV 70°. Kebutuhan robot: minimal 1280 × 720.' },
         { id: 'settings', label: 'Cek pengaturan', result: 'Resolusi aktif 160 × 120. FPS 30, lancar.' },
+        { id: 'terminal', label: 'Cek terminal', terminal: { width: 160, height: 120 }, task: 'Dari terminal robot, cek resolusi gambar yang dikirim kamera.', quick: ['ros2 topic echo /image_raw --once --field width', 'ros2 topic echo /image_raw --once --field height'] },
       ],
       diagnosis: {
         question: 'Apa penyebab gambar kasar?',

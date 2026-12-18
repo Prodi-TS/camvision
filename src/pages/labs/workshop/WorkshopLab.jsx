@@ -8,6 +8,7 @@ import { useAuth } from '../../../auth.jsx'
 import { CAMERA_WORKSHOP } from './ticketsCamera.js'
 import { IMAGE_WORKSHOP } from './ticketsImage.js'
 import { workshopProgress } from './workshopProgress.js'
+import RosTerminal from '../../../components/ros/RosTerminal.jsx'
 
 // Bengkel Teknisi: lab berbasis tiket kerusakan.
 // Alur tiap tiket: gejala -> periksa -> diagnosis -> perbaikan -> uji robot.
@@ -317,6 +318,8 @@ function TicketPanel({ ticket, index, solved, work, setWork, onSolve }) {
   const diagOk = isSolved || w.diag === ticket.diagnosis.correct
   const fixOk = isSolved || w.fix === ticket.fix.correct
   const enoughTools = isSolved || w.tools.length >= MIN_TOOLS
+  const termTool = ticket.tools.find((t) => t.terminal)
+  const [showTerm, setShowTerm] = useState(false)
 
   function inspect(id) {
     setWork((prev) => {
@@ -359,15 +362,36 @@ function TicketPanel({ ticket, index, solved, work, setWork, onSolve }) {
           </p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {ticket.tools.map((t) => (
-              <button key={t.id} type="button" onClick={() => inspect(t.id)} style={btn(w.tools.includes(t.id))} aria-pressed={w.tools.includes(t.id)}>
-                {t.label}
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => (t.terminal ? setShowTerm((v) => !v) : inspect(t.id))}
+                style={btn(w.tools.includes(t.id) || (t.terminal && showTerm))}
+                aria-pressed={w.tools.includes(t.id)}
+              >
+                {t.terminal ? '⌨ ' : ''}{t.label}
               </button>
             ))}
           </div>
-          {w.tools.length > 0 && (
+          {termTool && showTerm && (
+            <div className="ws-terminal">
+              <p style={{ margin: '0 0 8px' }}>{termTool.task}</p>
+              <RosTerminal
+                key={ticket.id}
+                scenario={termTool.terminal}
+                quick={termTool.quick}
+                title={`Terminal robot tiket ${index + 1} (simulasi)`}
+                height={260}
+                onCommand={({ ok, argv }) => {
+                  if (ok && argv[0] !== 'help' && argv[0] !== 'clear') inspect(termTool.id)
+                }}
+              />
+            </div>
+          )}
+          {w.tools.filter((id) => !(termTool && id === termTool.id)).length > 0 && (
             <ul style={{ margin: '12px 0 0', padding: 0, listStyle: 'none', display: 'grid', gap: 8 }}>
               {ticket.tools
-                .filter((t) => w.tools.includes(t.id))
+                .filter((t) => w.tools.includes(t.id) && !t.terminal)
                 .map((t) => (
                   <li key={t.id} style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid rgba(128,128,128,0.35)' }}>
                     <strong>{t.label}:</strong> {t.result}
@@ -423,7 +447,7 @@ function TicketPanel({ ticket, index, solved, work, setWork, onSolve }) {
 
 // embedded: dipakai sebagai satu tahap di lab gabungan (tanpa judul halaman dan tombol kembali).
 // store: { state, update } dari useWorkshopState bila state dipegang pemanggil.
-export default function WorkshopLab({ lab, embedded = false, store }) {
+export default function WorkshopLab({ lab, embedded = false, store, beforeTickets = null }) {
   const { user } = useAuth()
   const cfg = WORKSHOPS[lab?.id] || CAMERA_WORKSHOP
   const own = useLabState(store ? null : `${cfg.storageKey}:${user?.username ?? 'tamu'}`)
@@ -457,6 +481,8 @@ export default function WorkshopLab({ lab, embedded = false, store }) {
         <p>{cfg.intro}</p>
         <p className="note-box">Semua gambar, log, dan angka pada lab ini adalah SIMULASI untuk latihan.</p>
       </Card>
+
+      {beforeTickets}
 
       <Card>
         <h2>Daftar Tiket</h2>
