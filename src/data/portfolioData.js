@@ -20,7 +20,6 @@ import {
   P18_REFLECTION,
   P19_REFLECTION,
 } from './reflectionQuestions.js'
-import { DATASHEET_ITEMS, SCENARIOS, CHAR_QUIZ } from '../pages/p13/p13Data.js'
 import { REFLECTION_QUESTION as EXPLORER_REFLECTION } from '../pages/labs/camera-explorer/labData.js'
 import { RES, FPS, FOV, IFACE, evaluate, ownCamDone } from '../pages/p13/ownCamOps.js'
 import { CAMERA_WORKSHOP } from '../pages/labs/workshop/ticketsCamera.js'
@@ -111,35 +110,8 @@ function buildProgress(username, todo) {
 // ---------- 3. Quiz ----------
 function buildQuiz(username, todo) {
   const saved = obj(readProgress(username))
-  const p13 = moduleState(username, 'p13')
-  const ds = obj(p13.datasheet)
-  const ld = obj(p13.lidar)
-  const rows = [
-    {
-      module: 'Camera',
-      name: 'Datasheet Challenge',
-      total: DATASHEET_ITEMS.length,
-      answered: DATASHEET_ITEMS.filter((i) => ds[i.id]).length,
-      correct: DATASHEET_ITEMS.filter((i) => ds[i.id] === i.answer).length,
-      to: '/pembelajaran/p13',
-    },
-    {
-      module: 'Camera',
-      name: 'Karakteristik Kamera',
-      total: CHAR_QUIZ.length,
-      answered: CHAR_QUIZ.filter((q) => obj(p13.charQuiz)[q.id]).length,
-      correct: CHAR_QUIZ.filter((q) => obj(p13.charQuiz)[q.id] === q.answer).length,
-      to: '/pembelajaran/p13',
-    },
-    {
-      module: 'Camera',
-      name: 'Camera vs LiDAR',
-      total: SCENARIOS.length,
-      answered: SCENARIOS.filter((s) => ld[s.id]).length,
-      correct: SCENARIOS.filter((s) => ld[s.id] === s.answer).length,
-      to: '/pembelajaran/p13',
-    },
-  ]
+  // Kuis materi Camera (Datasheet, Camera vs LiDAR) sudah dihapus dari P13.
+  const rows = []
   learningModules
     .filter((m) => m.id !== 'p13')
     .forEach((m) => {

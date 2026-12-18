@@ -26,10 +26,7 @@ export default function LearningDetail() {
   // P13 sudah memiliki halaman pembelajaran sendiri (Tahap 2).
   if (module.id === 'p13') {
     return (
-      <>
-        <LabParentBar moduleId="p13" />
-        <P13Camera />
-      </>
+      <P13Camera />
     )
   }
 
