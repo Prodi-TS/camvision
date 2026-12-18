@@ -5,8 +5,7 @@ import StatusBadge from '../../components/StatusBadge.jsx'
 import { useAuth } from '../../auth.jsx'
 import { saveProgress } from '../../data/progressStore.js'
 import useLabState from '../labs/camera-explorer/useLabState.js'
-import CharacteristicQuiz from './CharacteristicQuiz.jsx'
-import { CHAR_QUIZ } from './p13Data.js'
+import ExploreStage from '../labs/camera-explorer/stages/ExploreStage.jsx'
 import SelectionStage from '../labs/camera-explorer/stages/SelectionStage.jsx'
 import DecisionStage from '../labs/camera-explorer/stages/DecisionStage.jsx'
 import ReflectionStage from '../labs/camera-explorer/stages/ReflectionStage.jsx'
@@ -19,12 +18,12 @@ import './p13.css'
 
 // P13 Camera: header Camera Explorer + video pembelajaran.
 // Video berhenti di titik tertentu dan memunculkan pop-up tahap Camera Explorer:
-//   1:15  -> Karakteristik Kamera (Resolusi, FPS, FOV, Interface, Mounting)
+//   1:15  -> Explore Camera (klik bagian kamera: Lens, Image Sensor, Interface, Mounting)
 //   1:44  -> Choose Camera, lalu Technician Decision
 //   akhir -> Reflection
 // Detik `at` dihitung dari video final (v7, 1:58). Sesuaikan bila videonya diganti.
 const POPUPS = [
-  { id: 'char', at: 75.5, steps: [{ id: 'char', title: 'Karakteristik Kamera' }] },
+  { id: 'explore', at: 75.5, steps: [{ id: 'explore', title: 'Explore Camera' }] },
   {
     id: 'choose',
     at: 104.5,
@@ -36,18 +35,12 @@ const POPUPS = [
   { id: 'reflection', at: null, steps: [{ id: 'reflection', title: 'Reflection' }] },
 ]
 
-function StageBody({ step, state, update, setStep, p13 }) {
+function StageBody({ step, state, update, setStep }) {
   const goTo = (i) => {
     if (i === 5) setStep(0) // "Kembali ke Choose Camera"
   }
   const props = { state, update, goTo }
-  if (step === 'char')
-    return (
-      <CharacteristicQuiz
-        answers={p13.state.charQuiz || {}}
-        onAnswer={(k, v) => p13.update((prev) => ({ charQuiz: { ...(prev.charQuiz || {}), [k]: v } }))}
-      />
-    )
+  if (step === 'explore') return <ExploreStage {...props} />
   if (step === 'selection') return <SelectionStage {...props} />
   if (step === 'decision') return <DecisionStage {...props} />
   return <ReflectionStage {...props} />
@@ -97,8 +90,7 @@ export default function P13Camera() {
   }, [])
 
   const acts = getActivities(state)
-  const charDone = CHAR_QUIZ.every((q) => (p13.state.charQuiz || {})[q.id] === q.answer)
-  const isDone = (id) => (id === 'char' ? charDone : !!(acts.find((a) => a.id === id) || {}).done)
+  const isDone = (id) => !!(acts.find((a) => a.id === id) || {}).done
   const popupDone = (p) => p.steps.every((s) => isDone(s.id))
   const doneRef = useRef(popupDone)
   doneRef.current = popupDone
@@ -108,7 +100,7 @@ export default function P13Camera() {
 
   const checklist = [
     { label: 'Video pembelajaran', done: !!p13.state.videoDone },
-    { label: 'Karakteristik Kamera', done: isDone('char') },
+    { label: 'Explore Camera', done: isDone('explore') },
     { label: 'Choose Camera', done: isDone('selection') },
     { label: 'Technician Decision', done: isDone('decision') },
     { label: 'Reflection', done: isDone('reflection') },
@@ -226,7 +218,7 @@ export default function P13Camera() {
               <h2>{cur.title}</h2>
             </div>
 
-            <StageBody step={cur.id} state={state} update={update} setStep={setStep} p13={p13} />
+            <StageBody step={cur.id} state={state} update={update} setStep={setStep} />
 
             <div className="stage__nav">
               {popup.id === 'reflection' ? (

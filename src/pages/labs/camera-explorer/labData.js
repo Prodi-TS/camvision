@@ -31,7 +31,7 @@ export const PARTS = [
     name: 'Image Sensor',
     fungsi: 'Mengubah cahaya menjadi data citra digital.',
     hubungan:
-      'Menghasilkan citra yang menjadi bahan computer vision. Jumlah piksel citra (resolution) berkaitan dengan bagian ini.',
+      'Menghasilkan citra yang menjadi bahan computer vision. Jumlah piksel citra (resolution) dan jumlah gambar per detik (FPS) berkaitan dengan bagian ini.',
   },
   {
     id: 'interface',
@@ -39,7 +39,7 @@ export const PARTS = [
     name: 'Interface',
     fungsi: 'Menghubungkan kamera ke sistem dan mengirim data citra.',
     hubungan:
-      'Citra dari kamera sampai ke sistem robot lewat koneksi ini, misalnya USB.',
+      'Citra dari kamera sampai ke sistem robot lewat koneksi ini, misalnya USB. Kecepatan jalur ini juga membatasi FPS dan resolusi yang bisa dikirim.',
   },
   {
     id: 'mounting',
