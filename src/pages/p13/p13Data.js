@@ -139,6 +139,16 @@ export const REFLECTION_QUESTIONS = [
   { id: 'r5', text: 'Apakah webcam yang kamu pakai cocok untuk misi AMR? Jelaskan alasanmu berdasarkan datasheet dan hasil pengukurannya.' },
 ]
 
+// ---------- Pop-up 1:15: Karakteristik Kamera ----------
+export const CHAR_TERMS = ['Resolusi', 'FPS', 'FOV', 'Interface', 'Mounting']
+export const CHAR_QUIZ = [
+  { id: 'c1', prompt: 'Ukuran gambar dalam piksel, lebar × tinggi.', answer: 'Resolusi', why: 'Resolusi ditentukan oleh image sensor: makin banyak piksel, makin detail gambarnya.' },
+  { id: 'c2', prompt: 'Jumlah gambar (frame) yang dihasilkan setiap detik.', answer: 'FPS', why: 'FPS ditentukan oleh image sensor dan elektroniknya, dan dibatasi juga oleh jalur USB.' },
+  { id: 'c3', prompt: 'Seberapa luas sudut pandang kamera, dalam derajat.', answer: 'FOV', why: 'FOV terutama ditentukan oleh lensa (bersama ukuran sensor).' },
+  { id: 'c4', prompt: 'Cara kamera terhubung ke komputer, misalnya lewat USB.', answer: 'Interface', why: 'Interface adalah kabel dan colokan yang membawa data gambar ke komputer.' },
+  { id: 'c5', prompt: 'Dudukan yang menahan kamera di robot dan menentukan arah pandangnya.', answer: 'Mounting', why: 'Mounting menahan kamera; posisi dan arah pemasangannya menentukan bagian lingkungan yang terlihat.' },
+]
+
 // ---------- Progress ----------
 // P13 kini berupa header Camera Explorer + video dengan pop-up tahap Explorer.
 // Progress dihitung di P13Camera.jsx dari state lab Camera Explorer.
