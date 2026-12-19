@@ -14,6 +14,7 @@ import Results from './pages/Results.jsx'
 import Portfolio from './pages/Portfolio.jsx'
 import Quiz from './pages/Quiz.jsx'
 import NotFound from './pages/NotFound.jsx'
+import Credit from './components/Credit.jsx'
 
 function Shell() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -51,6 +52,7 @@ function Shell() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
+        <Credit />
       </div>
     </div>
   )

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useAuth } from '../auth.jsx'
 import Icon from '../components/Icon.jsx'
 import { DEMO_ACCOUNT } from '../data/accounts.js'
+import Credit from '../components/Credit.jsx'
 
 export default function Login() {
   const { login } = useAuth()
@@ -104,6 +105,7 @@ export default function Login() {
             Pengecekan login masih dilakukan di browser, belum di server.
           </p>
         </form>
+        <Credit variant="login" />
       </section>
     </div>
   )
