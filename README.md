@@ -1,6 +1,6 @@
 # Lab Maya Penglihatan Robot
 
-Dikembangkan oleh **SMK Telkom Jakarta** · Didukung **Program Bantuan PjBL**.
+Dikembangkan oleh **SMK Telkom Jakarta** · Didukung **Program Bantuan PjBL Tahap 2 Kemendikbud**.
 Ingin memakai web ini di sekolah Anda? Baca [PETUNJUK-PENGGUNAAN.md](PETUNJUK-PENGGUNAAN.md).
 
 Website pembelajaran Computer Vision untuk Autonomous Mobile Robot (AMR), SMK Telkom Jakarta, mata pelajaran Teknisi AMR.

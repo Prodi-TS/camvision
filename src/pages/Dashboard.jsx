@@ -5,6 +5,7 @@ import StatusBadge from '../components/StatusBadge.jsx'
 import Icon from '../components/Icon.jsx'
 import useModuleProgress from '../data/useModuleProgress.js'
 import { Link } from 'react-router-dom'
+import DeviceNotice from '../components/DeviceNotice.jsx'
 
 export default function Dashboard() {
   const { modules: learningModules, overall, last } = useModuleProgress()
@@ -20,6 +21,8 @@ export default function Dashboard() {
           <ProgressBar value={overall} label="Progress keseluruhan" size="lg" />
         </div>
       </section>
+
+      <DeviceNotice />
 
       <div className="grid grid--dash">
         <Card className="card--accent">

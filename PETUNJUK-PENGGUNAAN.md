@@ -1,6 +1,6 @@
 # Petunjuk Penggunaan Web Lab Maya Penglihatan Robot di Sekolah Anda
 
-Web ini dikembangkan oleh **SMK Telkom Jakarta** dan didukung **Program Bantuan PjBL**.
+Web ini dikembangkan oleh **SMK Telkom Jakarta** dan didukung **Program Bantuan PjBL Tahap 2 Kemendikbud**.
 Sekolah lain boleh memakai dan menyesuaikannya untuk pembelajaran, dengan syarat kreditnya tetap ditampilkan.
 
 Contoh yang sudah berjalan: https://prodi-ts.github.io/camvision/
@@ -8,7 +8,7 @@ Contoh yang sudah berjalan: https://prodi-ts.github.io/camvision/
 ## 1. Ketentuan penggunaan
 
 1. Boleh dipakai, disalin, dan diubah untuk kegiatan belajar-mengajar.
-2. **Kredit wajib tetap tampil** di setiap halaman: *"Dikembangkan oleh SMK Telkom Jakarta · Didukung Program Bantuan PjBL"*.
+2. **Kredit wajib tetap tampil** di setiap halaman: *"Dikembangkan oleh SMK Telkom Jakarta · Didukung Program Bantuan PjBL Tahap 2 Kemendikbud"*.
    Kredit ini ada di file `src/components/Credit.jsx`. Jangan menghapus atau mengubah kalimatnya.
 3. Nama sekolah Anda boleh ditambahkan di samping kredit (lihat langkah 4).
 

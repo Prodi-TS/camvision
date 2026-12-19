@@ -11,6 +11,7 @@ import useProfile from '../data/useProfile.js'
 import { buildPortfolio, portfolioFileName, formatWhen } from '../data/portfolioData.js'
 import { readPhotoImages, useIncludePhotos, usePhotoIndexText } from '../data/photoStore.js'
 import { useAuth } from '../auth.jsx'
+import DeviceNotice from '../components/DeviceNotice.jsx'
 
 // Portofolio bisa dibuat kapan saja, walaupun belum semua selesai. Bagian yang belum dikerjakan
 // ikut dibuat dan ditandai. Dokumen adalah potret data saat tombol ditekan, lalu dicetak jadi PDF
@@ -75,6 +76,10 @@ export default function Portfolio() {
         description="Kumpulan hasil belajarmu dalam satu dokumen. Boleh dibuat kapan saja, walaupun belum semua selesai."
         icon="folder"
       />
+
+      <div className="pf-noprint">
+        <DeviceNotice compact />
+      </div>
 
       <Card>
         <h2>Identitas</h2>

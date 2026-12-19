@@ -935,3 +935,35 @@ a {
 .credit a:hover { color: var(--brand-strong); }
 .credit--login { border-top: 0; padding: 24px 0 0; }
 @media (max-width: 720px) { .credit { padding: 14px 20px 18px; } }
+
+/* Peringatan: kerjakan di satu perangkat */
+.device-notice {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 0 0 24px;
+  padding: 16px 18px;
+  border: 1px solid #f3c969;
+  border-left: 5px solid var(--active-ink);
+  border-radius: var(--radius);
+  background: var(--active-bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.device-notice__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--active-ink);
+}
+.device-notice__title { margin: 0 0 4px; font-weight: 700; color: var(--active-ink); }
+.device-notice p { margin: 0; }
+.device-notice ul { margin: 0; padding-left: 18px; }
+.device-notice li + li { margin-top: 2px; }
+.device-notice--compact { margin: 16px 0 0; padding: 12px 14px; font-size: 14px; }
+.device-notice--compact .device-notice__icon { width: 30px; height: 30px; }

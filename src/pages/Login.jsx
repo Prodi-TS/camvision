@@ -3,6 +3,7 @@ import { useAuth } from '../auth.jsx'
 import Icon from '../components/Icon.jsx'
 import { DEMO_ACCOUNT } from '../data/accounts.js'
 import Credit from '../components/Credit.jsx'
+import DeviceNotice from '../components/DeviceNotice.jsx'
 
 export default function Login() {
   const { login } = useAuth()
@@ -100,6 +101,8 @@ export default function Login() {
             </button>
             <p className="login__demo-text">Data akun contoh hanya tersimpan di browser yang dipakai.</p>
           </div>
+
+          <DeviceNotice compact />
 
           <p className="login__note">
             Pengecekan login masih dilakukan di browser, belum di server.
