@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useAuth } from '../auth.jsx'
 import Icon from '../components/Icon.jsx'
 import { DEMO_ACCOUNT } from '../data/accounts.js'
-import Credit from '../components/Credit.jsx'
+import Credit, { MAIN_SITE } from '../components/Credit.jsx'
 import DeviceNotice from '../components/DeviceNotice.jsx'
 
 export default function Login() {
@@ -28,6 +28,13 @@ export default function Login() {
         <div className="login__logo">
           <Icon name="eye" size={28} />
         </div>
+        <a className="main-site-btn main-site-btn--login" href={MAIN_SITE}>
+          <span aria-hidden="true">←</span>
+          <span>
+            Web Utama
+            <small>Media Ajar Robot AMR</small>
+          </span>
+        </a>
         <h1>Lab Maya Penglihatan Robot</h1>
         <p>Belajar melihat, memahami, menguji, dan mengoptimalkan penglihatan robot.</p>
       </section>

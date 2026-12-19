@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import Icon from './Icon.jsx'
+import { MAIN_SITE } from './Credit.jsx'
 import { learningModules, labs, labOfModule } from '../data/learningData.js'
 
 function NavItem({ to, icon, end = false, sub = false, sub2 = false, children }) {
@@ -58,6 +59,14 @@ export default function Sidebar({ open, onClose }) {
           <Icon name="close" size={20} />
         </button>
       </div>
+
+      <a className="main-site-btn" href={MAIN_SITE}>
+        <span aria-hidden="true">←</span>
+        <span>
+          Web Utama
+          <small>Media Ajar Robot AMR</small>
+        </span>
+      </a>
 
       <nav className="sidebar__nav">
         <div className="nav-group nav-group--first">

@@ -967,3 +967,32 @@ a {
 .device-notice li + li { margin-top: 2px; }
 .device-notice--compact { margin: 16px 0 0; padding: 12px 14px; font-size: 14px; }
 .device-notice--compact .device-notice__icon { width: 30px; height: 30px; }
+
+/* Tombol kembali ke web utama Media Ajar Robot AMR */
+.main-site-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid #1d3049;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.main-site-btn small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--side-ink);
+}
+.main-site-btn > span[aria-hidden] { color: var(--side-accent); font-size: 1.1rem; }
+.main-site-btn:hover { border-color: var(--side-accent); background: var(--side-active); }
+.main-site-btn:focus-visible { outline: 3px solid var(--side-accent); outline-offset: 2px; }
+.main-site-btn--login { position: absolute; top: 28px; left: 77px; margin: 0; }
+@media (max-width: 860px) { .main-site-btn--login { position: static; align-self: flex-start; margin-bottom: 24px; } }
