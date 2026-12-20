@@ -6,6 +6,7 @@ import Icon from '../components/Icon.jsx'
 import useModuleProgress from '../data/useModuleProgress.js'
 import { Link } from 'react-router-dom'
 import DeviceNotice from '../components/DeviceNotice.jsx'
+import petunjukPdf from '../assets/docs/petunjuk-lab-maya-penglihatan-robot.pdf'
 
 export default function Dashboard() {
   const { modules: learningModules, overall, last } = useModuleProgress()
@@ -63,6 +64,30 @@ export default function Dashboard() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="section">
+        <h2 className="section__title">Untuk Guru dan Sekolah Lain</h2>
+        <Card className="guide-card">
+          <div className="card__icon">
+            <Icon name="file" size={22} />
+          </div>
+          <div className="guide-card__text">
+            <h3>Petunjuk memakai web Lab Maya Penglihatan Robot di sekolah Anda</h3>
+            <p>
+              Cara memasang web ini di akun GitHub sekolah tanpa instal, mengganti akun dan kata sandi,
+              menambahkan nama sekolah, dan ketentuan kredit. PDF, 3 halaman.
+            </p>
+          </div>
+          <div className="guide-card__actions">
+            <a className="btn btn--secondary" href={petunjukPdf} target="_blank" rel="noopener noreferrer">
+              Lihat
+            </a>
+            <a className="btn btn--primary" href={petunjukPdf} download="petunjuk-lab-maya-penglihatan-robot.pdf">
+              Unduh PDF
+            </a>
+          </div>
+        </Card>
       </section>
     </div>
   )

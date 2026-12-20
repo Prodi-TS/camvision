@@ -996,3 +996,19 @@ a {
 .main-site-btn:focus-visible { outline: 3px solid var(--side-accent); outline-offset: 2px; }
 .main-site-btn--login { position: absolute; top: 28px; left: 77px; margin: 0; }
 @media (max-width: 860px) { .main-site-btn--login { position: static; align-self: flex-start; margin-bottom: 24px; } }
+
+/* Kartu petunjuk untuk guru dan sekolah lain (dashboard) */
+.guide-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px;
+  align-items: center;
+}
+.guide-card .card__icon { margin: 0; }
+.guide-card__text h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.guide-card__text p { margin: 0; color: var(--muted); }
+.guide-card__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 720px) {
+  .guide-card { grid-template-columns: 1fr; }
+  .guide-card__actions .btn { flex: 1; text-align: center; justify-content: center; }
+}
